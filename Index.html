@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FChain Gateway | Institutional XRP & Stellar Exchange</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --navy: #0f2537;
+      --navy-hover: #1a3a54;
+      --gold: #b48a3e;
+      --border: #d8e0e8;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --input-bg: #f8fafc;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Classic Top Navigation */
+    header {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 18px 24px;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tag {
+      font-family: sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 8px;
+      border-radius: 3px;
+      color: #e2e8f0;
+    }
+
+    .rate-ticker {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .gateway-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 4px 16px rgba(15, 37, 55, 0.06);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 24px 28px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .card-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Classic Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      color: var(--navy);
+      background: var(--surface);
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .card-body {
+      padding: 24px 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--input-bg);
+      overflow: hidden;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--navy);
+      background: #ffffff;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input.address-field {
+      font-size: 0.85rem;
+      font-weight: normal;
+    }
+
+    select {
+      border: none;
+      border-left: 1px solid var(--border);
+      background: #eef2f6;
+      padding: 0 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Receipt / Ledger Summary */
+    .ledger-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px;
+      margin: 20px 0;
+      font-size: 0.85rem;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      color: var(--text-muted);
+    }
+
+    .ledger-row strong {
+      color: var(--text-main);
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .ledger-row.total {
+      border-top: 1px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 8px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--navy-hover);
+    }
+
+    .notice {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .notice.error {
+      background: var(--error-bg);
+      border: 1px solid #fecaca;
+      color: var(--error-text);
+    }
+
+    .notice.success {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      color: var(--success-text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        FChain Gateway
+        <span class="brand-tag">XRPL &bull; Stellar Anchor</span>
+      </div>
+      <div class="rate-ticker" id="headerTicker">XRP/USD: $2.10</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="gateway-card">
+      <div class="card-header">
+        <h1>Digital Asset Acquisition &amp; Bridge</h1>
+        <p>Direct settlement to XRP Ledger or Stellar Anchor accounts.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabBuy" onclick="setMode('buy')">Buy XRP</button>
+        <button class="tab" id="tabBridge" onclick="setMode('bridge')">FChain Anchor Bridge</button>
+      </div>
+
+      <div class="card-body">
+        <!-- Amount Input -->
+        <div class="form-group">
+          <label>
+            <span id="payLabel">Payment Amount</span>
+            <span id="minLabel">Min: 10.00</span>
+          </label>
+          <div class="input-box">
+            <input type="number" id="amountInput" value="100" min="1" oninput="updateQuote()" />
+            <select id="currencySelect" onchange="updateQuote()">
+              <option value="USD">USD</option>
+              <option value="NGN">NGN</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Amount -->
+        <div class="form-group">
+          <label>
+            <span>Estimated Settlement</span>
+            <span id="networkBadge">Native XRPL</span>
+          </label>
+          <div class="input-box">
+            <input type="text" id="outputAmount" readonly value="47.38" />
+            <select id="networkSelect" onchange="updateNetwork()">
+              <option value="XRPL">XRP (XRPL)</option>
+              <option value="STELLAR">XRP (Stellar)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Destination Address -->
+        <div class="form-group">
+          <label>
+            <span>Beneficiary Wallet Address</span>
+            <span>Required</span>
+          </label>
+          <div class="input-box">
+            <input
+              type="text"
+              id="walletAddress"
+              class="address-field"
+              placeholder="r... (XRPL) or G... (Stellar)"
+            />
+          </div>
+        </div>
+
+        <!-- Ledger Breakdown -->
+        <div class="ledger-box">
+          <div class="ledger-row">
+            <span>Reference Exchange Rate</span>
+            <strong id="rateText">1 XRP = $2.10 USD</strong>
+          </div>
+          <div class="ledger-row">
+            <span>Gateway Service Fee (0.50%)</span>
+            <strong id="feeText">$0.50</strong>
+          </div>
+          <div class="ledger-row total">
+            <span>Net XRP Delivered</span>
+            <strong id="netDeliverText">47.38 XRP</strong>
+          </div>
+        </div>
+
+        <button class="btn-submit" id="actionBtn" onclick="submitTransaction()">
+          Proceed to Settlement
+        </button>
+
+        <div id="statusMessage" class="notice"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    FChain Open-Source Gateway Interface &mdash; Connect a regulated payment processor (e.g., Paystack, MoonPay) and SEP-24 Stellar Anchor server for live production settlement.
+  </footer>
+
+  <script>
+    const RATES = {
+      USD: 2.10,
+      NGN: 3250.00
+    };
+
+    let mode = 'buy';
+
+    function setMode(newMode) {
+      mode = newMode;
+      document.getElementById('tabBuy').classList.toggle('active', mode === 'buy');
+      document.getElementById('tabBridge').classList.toggle('active', mode === 'bridge');
+
+      const currencySelect = document.getElementById('currencySelect');
+      const payLabel = document.getElementById('payLabel');
+      const actionBtn = document.getElementById('actionBtn');
+
+      if (mode === 'bridge') {
